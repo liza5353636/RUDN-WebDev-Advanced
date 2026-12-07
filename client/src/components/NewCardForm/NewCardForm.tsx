@@ -11,7 +11,7 @@ export function NewCardForm({ onAdd }: Props) {
   const [error, setError] = useState("");
 
   async function addCard() {
-    if (busy) return;
+    if (busy || !title.trim()) return;
 
     setBusy(true);
     setError("");
@@ -39,7 +39,7 @@ export function NewCardForm({ onAdd }: Props) {
         <button
           className={styles.button}
           type="button"
-          disabled={busy}
+          disabled={busy || !title.trim()}
           onClick={addCard}
         >
           Добавить

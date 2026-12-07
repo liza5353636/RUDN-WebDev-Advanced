@@ -1,12 +1,51 @@
+import { useState } from "react";
 import styles from "./NewCardForm.module.css";
 
-export function NewCardForm() {
+type Props = {
+  onAdd: (title: string) => Promise<void>;
+};
+
+export function NewCardForm({ onAdd }: Props) {
+  const [title, setTitle] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function addCard() {
+    if (busy) return;
+
+    setBusy(true);
+    setError("");
+
+    try {
+      await onAdd(title);
+      setTitle("");
+    } catch {
+      setError("Не удалось добавить карточку");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <div className={styles.form}>
-      <input className={styles.input} placeholder="Название карточки" />
-      <button className={styles.button} type="button">
-        Добавить
-      </button>
+    <div>
+      <div className={styles.form}>
+        <input
+          className={styles.input}
+          placeholder="Название карточки"
+          value={title}
+          disabled={busy}
+          onChange={(event) => setTitle(event.target.value)}
+        />
+        <button
+          className={styles.button}
+          type="button"
+          disabled={busy}
+          onClick={addCard}
+        >
+          Добавить
+        </button>
+      </div>
+      {error && <p role="alert">{error}</p>}
     </div>
   );
 }

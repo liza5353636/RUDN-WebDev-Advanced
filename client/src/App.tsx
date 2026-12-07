@@ -1,36 +1,31 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
+import { fetchCards, createCard } from "./api/cards";
 import styles from "./App.module.css";
-import type { Card } from "./types/card";
-
-const cards: Card[] = [{
-  id: '1', 
-  title: 'Первая карточка', 
-  isDone: false
-},
-{
-  id: '2', 
-  title: 'Вторая карточка', 
-  isDone: false
-},
-{
-  id: '3', 
-  title: 'Третья карточка', 
-  isDone: false
-},
-{
-  id: '4', 
-  title: 'Четвертая карточка', 
-  isDone: true
-}];
 
 function App() {
+  const queryClient = useQueryClient();
+
+  const { data: cards = [], isError } = useQuery({
+    queryKey: ["cards"],
+    queryFn: fetchCards,
+  });
+
+  async function addCard(title: string) {
+    await createCard(title);
+    await queryClient.invalidateQueries({
+      queryKey: ["cards"],
+    });
+  }
+
   return (
     <div className={styles.app}>
       <BoardHeader />
       <main className={styles.board}>
-        <NewCardForm />
+        <NewCardForm onAdd={addCard} />
+        {isError && <p>Не удалось загрузить карточки</p>}
         <div className={styles.columns}>
           <BoardColumn cards={cards} />
         </div>

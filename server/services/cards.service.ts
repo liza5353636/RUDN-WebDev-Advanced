@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Card } from "../types/card.ts";
 
 let cards: Card[] = [
@@ -27,7 +28,7 @@ export function getAllCards() {
 
 export function createCard(title: string) {
     const newCard: Card = {
-        id: "2",
+        id: randomUUID(),
         title: title,
         isDone: false,
         isUrgent: false

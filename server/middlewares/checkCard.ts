@@ -2,11 +2,15 @@ import type { NextFunction, Request, Response } from "express";
 
 export function checkCard(
     req: Request,
-    res: Response, 
+    res: Response,
     next: NextFunction
 ) {
-    if (!req.body.title) {
-        res.sendStatus(400);
+    const title = req.body?.title;
+
+    if (typeof title !== "string" || !title.trim()) {
+        res.status(400).json({
+            error: "Название карточки не должно быть пустым"
+        });
         return;
     }
 

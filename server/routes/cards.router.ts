@@ -1,15 +1,15 @@
 import { Router } from "express";
-import { get, post, remove } from "../controllers/cards.controller.ts";
+import { getCards, postCard, removeCard } from "../controllers/cards.controller.ts";
 import { checkCard } from "../middlewares/checkCard.ts";
 
 export const cardsRouter = Router();
 
-cardsRouter.get('/cards', get);
+cardsRouter.get('/cards', getCards);
 
 cardsRouter.post(
     '/cards', 
     checkCard,
-    post
+    postCard
 );
 
-cardsRouter.delete('/cards/:id', remove);
+cardsRouter.delete('/cards/:id', removeCard);

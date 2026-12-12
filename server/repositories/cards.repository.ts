@@ -50,3 +50,10 @@ export async function updateDone(id: number, isDone: boolean): Promise<Card | un
     );
     return result.rows[0] ? toCard(result.rows[0]) : undefined;
 }
+
+export async function findOwnerId(id: number): Promise<number | undefined> {
+    const result = await pool.query<{ owner_id: number }>(
+        "SELECT owner_id FROM cards WHERE id = $1", [id]
+    );
+    return result.rows[0]?.owner_id;
+}

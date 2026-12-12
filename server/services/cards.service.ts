@@ -12,10 +12,10 @@ export async function createCard(title: string) {
     return repository.insert(title, CURRENT_USER_ID);
 }
 
-export async function deleteCard(id: string | number) {
-    return repository.deleteById(Number(id));
+export async function deleteCard(id: number) {
+    return repository.deleteById(id);
 }
 
-export async function setCardDone(id: string | number, isDone: boolean) {
-    return repository.updateDone(Number(id), isDone);
+export async function setCardDone(id: number, isDone: boolean) {
+    return repository.updateDone(id, isDone);
 }

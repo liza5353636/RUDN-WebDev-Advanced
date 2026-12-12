@@ -40,11 +40,8 @@ export function createCard(title: string) {
 }
 
 export function deleteCard(id: string) {
-    const newCards = cards.filter(
-        card => card.id !== id
-    );
-
+    const newCards = cards.filter(card => card.id !== id);
+    const isDeleted = newCards.length !== cards.length;
     cards = newCards;
-
-    return newCards.length !== cards.length;
+    return isDeleted;
 }

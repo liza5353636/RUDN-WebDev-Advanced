@@ -4,3 +4,6 @@ import { validateCredentials } from "../middleware/validateCredentials.ts";
 
 export const authRouter = Router();
 authRouter.post("/register", validateCredentials, authController.register);
+
+authRouter.post("/login", authController.login);
+authRouter.post("/logout", authController.logout);

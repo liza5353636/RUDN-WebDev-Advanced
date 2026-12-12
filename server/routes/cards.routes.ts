@@ -1,3 +1,4 @@
+import { requireAuth } from "../middleware/requireAuth.ts";
 import { validateCardDone } from "../middleware/validateCardDone.ts";
 import { Router } from "express";
 import {
@@ -11,8 +12,8 @@ import { validateNewCard } from "../middleware/validateNewCard.ts";
 export const cardsRouter = Router();
 
 cardsRouter.get("/", getCards);
-cardsRouter.post("/", validateNewCard, postCard);
-cardsRouter.delete("/:id", removeCard);
+cardsRouter.post("/", requireAuth, validateNewCard, postCard);
+cardsRouter.delete("/:id", requireAuth, removeCard);
 
 
-cardsRouter.patch("/:id/done", validateCardDone, markCardDone);
+cardsRouter.patch("/:id/done", requireAuth, validateCardDone, markCardDone);

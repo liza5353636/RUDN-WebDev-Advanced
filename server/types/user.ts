@@ -5,3 +5,5 @@ export type User = {
     displayName: string;
     role: Role;
 };
+
+export type AuthUser = { id: number; role: Role };

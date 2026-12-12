@@ -10,3 +10,7 @@
   opacity: 0.5;
   text-decoration: line-through;
 }
+
+.doneTitle { opacity: 0.5; text-decoration: line-through; }
+.deleteButton { margin-left: 12px; cursor: pointer; }
+.deleteButton:disabled { opacity: 0.5; cursor: not-allowed; }

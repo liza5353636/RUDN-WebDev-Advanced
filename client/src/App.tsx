@@ -1,8 +1,9 @@
+import type { Card } from "./types/card";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
-import { fetchCards, createCard } from "./api/cards";
+import { fetchCards, createCard, deleteCard } from "./api/cards";
 import styles from "./App.module.css";
 
 function App() {
@@ -20,6 +21,12 @@ function App() {
     });
   }
 
+  async function removeCard(id: string) {
+    await deleteCard(id);
+    queryClient.setQueryData<Card[]>(["cards"], old => old?.filter(card => card.id !== id));
+    await queryClient.invalidateQueries({ queryKey: ["cards"] });
+  }
+
   return (
     <div className={styles.app}>
       <BoardHeader />
@@ -27,7 +34,7 @@ function App() {
         <NewCardForm onAdd={addCard} />
         {isError && <p>Не удалось загрузить карточки</p>}
         <div className={styles.columns}>
-          <BoardColumn cards={cards} />
+          <BoardColumn cards={cards} onDelete={removeCard} />
         </div>
       </main>
     </div>

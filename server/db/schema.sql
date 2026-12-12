@@ -6,7 +6,10 @@ DROP TABLE IF EXISTS users;
 CREATE TABLE users (
   id           INTEGER     GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   email        TEXT        NOT NULL UNIQUE,
-  display_name TEXT        NOT NULL
+  display_name TEXT        NOT NULL,
+  password_hash TEXT       NOT NULL,
+  role         TEXT        NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'moderator')),
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE cards (

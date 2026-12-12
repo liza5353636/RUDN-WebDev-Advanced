@@ -1,3 +1,4 @@
+import { authRouter } from "./routes/auth.routes.ts";
 import type { Request, Response, NextFunction } from "express";
 import express from 'express';
 import { cardsRouter } from './routes/cards.routes.ts';
@@ -5,6 +6,7 @@ const app = express();
 
 app.use(express.json());
 app.use("/cards", cardsRouter);
+app.use("/auth", authRouter);
 
 app.use((_req: Request, res: Response) => {
     res.status(404).json({ error: "Адрес не найден" });

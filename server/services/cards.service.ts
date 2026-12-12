@@ -45,3 +45,10 @@ export async function deleteCard(id: string) {
     cards = newCards;
     return isDeleted;
 }
+
+export async function setCardDone(id: string, isDone: boolean): Promise<Card | undefined> {
+    const card = cards.find(card => card.id === id);
+    if (!card) return undefined;
+    card.isDone = isDone;
+    return card;
+}

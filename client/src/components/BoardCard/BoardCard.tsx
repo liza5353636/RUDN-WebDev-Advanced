@@ -1,6 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { updateCardDone } from "../../api/cards";
-import type { Card } from "../../types/card";
 import { useState } from "react";
 import styles from "./BoardCard.module.css";
 
@@ -21,10 +20,7 @@ export function BoardCard({ id, title, isDone, onDelete }: BoardCardProps) {
     setBusy(true);
     setError("");
     try {
-      const updated = await updateCardDone(id, value);
-      queryClient.setQueryData<Card[]>(["cards"], old =>
-        old?.map(card => card.id === id ? updated : card)
-      );
+      await updateCardDone(id, value);
       await queryClient.invalidateQueries({ queryKey: ["cards"] });
     } catch {
       setError("Не удалось изменить отметку карточки");
